@@ -575,6 +575,22 @@ const QUESTION_BANK = {
         }
         // no task1 → students only do Task 2
     },
+    "AC-DEC1-T1": {
+        title: "IELTS Academic Writing — Task 1 Only",
+        password: 'minhhieu-neeclasswriting-2026', // this test's own class password (overrides SITE_PASSWORD)
+        readingMin: 0,
+        writingMin: 20,
+        editingMin: 20,
+        task1: {
+            minWords: 150,
+            html: `
+                <p><strong>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</strong></p>
+                <p><strong>Write at least 150 words.</strong></p>
+                <img src="https://i.postimg.cc/MpJ06kx9/image.png" alt="Chart" />
+            `
+        }
+        // no task2 → students only do Task 1
+    },
 
     // ══════════════════════════════════════════════════════
     //  GENERAL TRAINING — normally no chart images here
@@ -1156,6 +1172,8 @@ const QUESTION_BANK = {
 //  CLASS PASSWORD — students need this AND their assignment code
 //  to start a test. Change it to anything you like and share it
 //  with your class privately (not on the public page).
+//  A single test can have its own password instead: add a
+//  password: '...' line to that test's entry in QUESTION_BANK.
 //  Student links look like: https://YOUR-USERNAME.github.io/REPO/?code=AC-SEPT1
 //  NOTE: this keeps casual visitors out, but the password is visible
 //  in the page source to anyone who inspects it — it is a gate,
@@ -1877,7 +1895,7 @@ btnStart.addEventListener('click', () => {
     if (!name) { showCodeError('Please enter your name.'); studentName.focus(); return; }
     const test = getTest(code);
     if (!test) { showCodeError(`Code "${assignCode.value.trim() || '—'}" was not recognized. Ask your teacher for the correct assignment code.`); assignCode.focus(); return; }
-    if (classPassword.value !== SITE_PASSWORD) { showCodeError('Incorrect class password. Ask your teacher for the password.'); classPassword.focus(); return; }
+    if (classPassword.value !== (test.password || SITE_PASSWORD)) { showCodeError('Incorrect class password. Ask your teacher for the password.'); classPassword.focus(); return; }
     showCodeError('');
     const key = attemptKey(code, name);
     let existing = null;
