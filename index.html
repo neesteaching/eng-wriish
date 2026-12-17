@@ -591,6 +591,25 @@ const QUESTION_BANK = {
         }
         // no task2 → students only do Task 1
     },
+    "AC-DEC2": {
+        title: "IELTS Academic Writing Test — December Set 2",
+        readingMin: 0,
+        writingMin: 60,
+        editingMin: 60,
+        task1: {
+            minWords: 150,
+            html: `
+                <p>The chart below shows the proportion of staff employed by age in the public sector in the UK in 2015 and 2020.</p>
+                <p><strong>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</strong></p>
+                <p><strong>Write at least 150 words.</strong></p>
+                <img src="https://i.postimg.cc/DfJPj1ZT/image.png" alt="Chart" />
+            `
+        },
+        task2: {
+            minWords: 250,
+            html: `<p>Factors outside the family are becoming more influential in children’s development than their home environment. Do you agree or disagree with this belief?</p>`
+        }
+    },
     "AC-DEC2-T1": {
         title: "IELTS Academic Writing — Task 1 Only",
         readingMin: 0,
@@ -606,6 +625,17 @@ const QUESTION_BANK = {
             `
         }
         // no task2 → students only do Task 1
+    },
+    "AC-DEC2-T2": {
+        title: "IELTS Academic Writing — Task 2 Only",
+        readingMin: 0,
+        writingMin: 40,
+        editingMin: 40,
+        task2: {
+            minWords: 250,
+            html: `<p>Factors outside the family are becoming more influential in children’s development than their home environment. Do you agree or disagree with this belief?</p>`
+        }
+        // no task1 → students only do Task 2
     },
     "AC-DEC3-T1": {
         title: "IELTS Academic Writing — Task 1 Only",
